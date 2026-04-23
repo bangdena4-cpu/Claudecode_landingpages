@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nội Thất Cao Cấp | Trang Chủ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#DF6B33',
+            'primary-dark': '#C25A25',
+            'surface': '#F8F6F3',
+            'surface2': '#FFFFFF',
+            'border': '#E5E1DB',
+            'text-muted': '#64748B',
+            'text-body': '#475569',
+            'text-dark': '#1E293B',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body { background-color: #FAFAF8; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #1E293B;
+      -webkit-box-shadow: 0 0 0px 1000px #FFFFFF inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+  </style>
+</head>
+<body class="font-inter text-slate-700">
+
+  <!-- ── NAVBAR ─────────────────────────────────────────── -->
+  <header class="sticky top-0 z-50 bg-white border-b shadow-sm" style="border-color: #E5E1DB;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="home.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background-color: #DF6B33;">
+            <i data-lucide="sofa" class="w-5 h-5 text-white"></i>
+          </div>
+          <span class="font-poppins font-bold text-lg" style="color: #1E293B;">Nội Thất<span style="color: #DF6B33;">CAO</span></span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#" class="font-inter text-sm font-medium hover:text-orange-500 transition-colors" style="color: #1E293B;">Trang Chủ</a>
+          <a href="#products" class="font-inter text-sm font-medium text-slate-500 hover:text-orange-500 transition-colors">Sản Phẩm</a>
+          <a href="#rooms" class="font-inter text-sm font-medium text-slate-500 hover:text-orange-500 transition-colors">Theo Phòng</a>
+          <a href="#" class="font-inter text-sm font-medium text-slate-500 hover:text-orange-500 transition-colors">Giới Thiệu</a>
+          <a href="#" class="font-inter text-sm font-medium text-slate-500 hover:text-orange-500 transition-colors">Liên Hệ</a>
+        </nav>
+
+        <!-- Right actions -->
+        <div class="flex items-center gap-3">
+          <!-- Search -->
+          <button class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-orange-50 transition-colors">
+            <i data-lucide="search" class="w-4.5 h-4.5 w-[18px] h-[18px]" style="color: #475569;"></i>
+          </button>
+          <!-- Wishlist -->
+          <button class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-orange-50 transition-colors relative">
+            <i data-lucide="heart" class="w-4.5 h-4.5 w-[18px] h-[18px]" style="color: #475569;"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-[9px] font-bold text-white flex items-center justify-center" style="background-color: #DF6B33; font-size: 9px;">2</span>
+          </button>
+          <!-- Cart -->
+          <button class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-orange-50 transition-colors relative">
+            <i data-lucide="shopping-bag" class="w-4.5 h-4.5 w-[18px] h-[18px]" style="color: #475569;"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-[9px] font-bold text-white flex items-center justify-center" style="background-color: #DF6B33; font-size: 9px;">3</span>
+          </button>
+          <!-- Account -->
+          <a href="login.html" class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-orange-50 transition-colors">
+            <i data-lucide="user" class="w-4.5 h-4.5 w-[18px] h-[18px]" style="color: #475569;"></i>
+          </a>
+          <!-- Mobile menu -->
+          <button class="md:hidden w-9 h-9 rounded-xl flex items-center justify-center" id="mobileMenuBtn">
+            <i data-lucide="menu" class="w-5 h-5" style="color: #475569;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t" style="border-color: #E5E1DB; background-color: #FFFFFF;">
+      <nav class="px-4 py-4 space-y-1">
+        <a href="#" class="block font-inter text-sm font-medium px-3 py-2 rounded-lg" style="color: #DF6B33; background-color: #FFF5EE;">Trang Chủ</a>
+        <a href="#products" class="block font-inter text-sm font-medium px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50">Sản Phẩm</a>
+        <a href="#rooms" class="block font-inter text-sm font-medium px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50">Theo Phòng</a>
+        <a href="#" class="block font-inter text-sm font-medium px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50">Giới Thiệu</a>
+        <a href="#" class="block font-inter text-sm font-medium px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50">Liên Hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── HERO ──────────────────────────────────────────── -->
+  <section class="relative overflow-hidden" style="background-color: #F8F6F3;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-2 gap-8 items-center py-12 md:py-16">
+
+        <!-- Text -->
+        <div class="order-2 md:order-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium font-poppins mb-5"
+               style="background-color: #FFF0E6; color: #DF6B33;">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Bộ Sưu Tập Mới 2026
+          </div>
+          <h1 class="font-poppins text-4xl md:text-5xl font-extrabold leading-tight mb-5" style="color: #1E293B;">
+            Thiết Kế Không Gian<br/>
+            <span style="color: #DF6B33;">Sống Đẳng Cấp</span>
+          </h1>
+          <p class="font-inter text-base leading-relaxed mb-8 max-w-md" style="color: #64748B;">
+            Khám phá bộ sưu tập nội thất cao cấp, mang đến phong cách hiện đại và sự thoải mái cho ngôi nhà của bạn.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#products" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-poppins font-bold text-sm text-white transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
+               style="background-color: #DF6B33;">
+              Xem Sản Phẩm
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-poppins font-semibold text-sm transition-all duration-200 border hover:bg-white"
+               style="background-color: transparent; border-color: #E5E1DB; color: #1E293B;">
+              <i data-lucide="play-circle" class="w-4 h-4"></i>
+              Xem Catalog
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="order-1 md:order-2 relative">
+          <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl" style="background-color: #E8E4DE;">
+            <img
+              src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80"
+              alt="Nội thất phòng khách cao cấp"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <!-- Floating badge -->
+          <div class="absolute -bottom-4 -left-4 md:-left-6 bg-white rounded-2xl px-4 py-3 shadow-lg">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background-color: #F0FDF4;">
+                <i data-lucide="truck" class="w-5 h-5" style="color: #16A34A;"></i>
+              </div>
+              <div>
+                <p class="font-poppins font-bold text-sm" style="color: #1E293B;">Miễn phí vận chuyển</p>
+                <p class="font-inter text-xs" style="color: #64748B;">Đơn hàng từ 2 triệu</p>
+              </div>
+            </div>
+          </div>
+          <!-- Rating badge -->
+          <div class="absolute -top-3 -right-3 md:-right-4 bg-white rounded-2xl px-3.5 py-2.5 shadow-lg">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+              <span class="font-poppins font-bold text-sm" style="color: #1E293B;">4.9</span>
+              <span class="font-inter text-xs" style="color: #64748B;">(2.3k)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ──────────────────────────────────────── -->
+  <section class="bg-white border-b" style="border-color: #E5E1DB;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background-color: #FFF5EE;">
+            <i data-lucide="truck" class="w-5 h-5" style="color: #DF6B33;"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-semibold text-sm" style="color: #1E293B;">Miễn Phí Vận Chuyển</p>
+            <p class="font-inter text-xs" style="color: #64748B;">Cho đơn từ 2 triệu</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background-color: #FFF5EE;">
+            <i data-lucide="shield-check" class="w-5 h-5" style="color: #DF6B33;"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-semibold text-sm" style="color: #1E293B;">Bảo Hành 5 Năm</p>
+            <p class="font-inter text-xs" style="color: #64748B;">Cam kết chất lượng</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background-color: #FFF5EE;">
+            <i data-lucide="refresh-cw" class="w-5 h-5" style="color: #DF6B33;"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-semibold text-sm" style="color: #1E293B;">Đổi Trả 30 Ngày</p>
+            <p class="font-inter text-xs" style="color: #64748B;">Không phí phát sinh</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background-color: #FFF5EE;">
+            <i data-lucide="headphones" class="w-5 h-5" style="color: #DF6B33;"></i>
+          </div>
+          <div>
+            <p class="font-poppins font-semibold text-sm" style="color: #1E293B;">Hỗ Trợ 24/7</p>
+            <p class="font-inter text-xs" style="color: #64748B;">Luôn sẵn sàng hỗ trợ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORIES BY ROOM (tabs) ─────────────────────── -->
+  <section id="rooms" class="py-12 md:py-16" style="background-color: #FAFAF8;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+      <!-- Section header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <div>
+          <p class="font-poppins text-sm font-semibold mb-1" style="color: #DF6B33;">KHÁM PHÁ</p>
+          <h2 class="font-poppins text-2xl md:text-3xl font-extrabold" style="color: #1E293B;">Mua Sắm Theo <span style="color: #DF6B33;">Phòng</span></h2>
+        </div>
+        <a href="#" class="font-inter text-sm font-medium hover:underline transition-all shrink-0" style="color: #DF6B33;">Xem tất cả →</a>
+      </div>
+
+      <!-- Room Tabs -->
+      <div class="flex gap-2 overflow-x-auto scrollbar-hide pb-2 mb-8">
+        <button class="room-tab active shrink-0 px-5 py-2.5 rounded-full font-poppins font-semibold text-sm transition-all duration-200"
+                data-room="all" style="background-color: #DF6B33; color: #FFFFFF;">
+          Tất cả
+        </button>
+        <button class="room-tab shrink-0 px-5 py-2.5 rounded-full font-poppins font-semibold text-sm transition-all duration-200 border"
+                data-room="living" style="border-color: #E5E1DB; color: #475569; background: #FFFFFF;">
+          Phòng Khách
+        </button>
+        <button class="room-tab shrink-0 px-5 py-2.5 rounded-full font-poppins font-semibold text-sm transition-all duration-200 border"
+                data-room="bedroom" style="border-color: #E5E1DB; color: #475569; background: #FFFFFF;">
+          Phòng Ngủ
+        </button>
+        <button class="room-tab shrink-0 px-5 py-2.5 rounded-full font-poppins font-semibold text-sm transition-all duration-200 border"
+                data-room="kitchen" style="border-color: #E5E1DB; color: #475569; background: #FFFFFF;">
+          Phòng Bếp
+        </button>
+        <button class="room-tab shrink-0 px-5 py-2.5 rounded-full font-poppins font-semibold text-sm transition-all duration-200 border"
+                data-room="office" style="border-color: #E5E1DB; color: #475569; background: #FFFFFF;">
+          Phòng Làm Việc
+        </button>
+        <button class="room-tab shrink-0 px-5 py-2.5 rounded-full font-poppins font-semibold text-sm transition-all duration-200 border"
+                data-room="bathroom" style="border-color: #E5E1DB; color: #475569; background: #FFFFFF;">
+          Phòng Tắm
+        </button>
+        <button class="room-tab shrink-0 px-5 py-2.5 rounded-full font-poppins font-semibold text-sm transition-all duration-200 border"
+                data-room="dining" style="border-color: #E5E1DB; color: #475569; background: #FFFFFF;">
+          Phòng Ăn
+        </button>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+
+        <!-- Product 1 -->
+        <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border transition-all duration-200 hover:shadow-md hover:-translate-y-1 cursor-pointer group"
+             data-rooms="living dining">
+          <div class="aspect-[4/3] overflow-hidden relative" style="background-color: #F0EDE8;">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80"
+                 alt="Sofa da cao cấp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-poppins font-bold text-white"
+                  style="background-color: #DF6B33;">BÁN CHẠY</span>
+            <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50">
+              <i data-lucide="heart" class="w-3.5 h-3.5" style="color: #EF4444;"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <p class="font-inter text-[11px] font-medium mb-1" style="color: #64748B;">Phòng Khách</p>
+            <h3 class="font-poppins font-bold text-sm leading-snug mb-2" style="color: #1E293B;">Sofa Da Cao Cấp 3 Chỗ</h3>
+            <div class="flex items-center gap-1 mb-2">
+              <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+              <span class="font-inter text-xs" style="color: #64748B;">4.8 (124)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-poppins font-bold text-base" style="color: #DF6B33;">12.500.000đ</span>
+              </div>
+              <button class="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:brightness-110 active:scale-95"
+                      style="background-color: #DF6B33;">
+                <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border transition-all duration-200 hover:shadow-md hover:-translate-y-1 cursor-pointer group"
+             data-rooms="bedroom">
+          <div class="aspect-[4/3] overflow-hidden relative" style="background-color: #EDE9E3;">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=400&q=80"
+                 alt="Giường ngủ king size" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-poppins font-bold text-white"
+                  style="background-color: #059669;">MỚI</span>
+            <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50">
+              <i data-lucide="heart" class="w-3.5 h-3.5" style="color: #EF4444;"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <p class="font-inter text-[11px] font-medium mb-1" style="color: #64748B;">Phòng Ngủ</p>
+            <h3 class="font-poppins font-bold text-sm leading-snug mb-2" style="color: #1E293B;">Giường King Size Gỗ Tự Nhiên</h3>
+            <div class="flex items-center gap-1 mb-2">
+              <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+              <span class="font-inter text-xs" style="color: #64748B;">4.9 (89)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-poppins font-bold text-base" style="color: #DF6B33;">18.900.000đ</span>
+              </div>
+              <button class="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:brightness-110 active:scale-95"
+                      style="background-color: #DF6B33;">
+                <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border transition-all duration-200 hover:shadow-md hover:-translate-y-1 cursor-pointer group"
+             data-rooms="kitchen dining">
+          <div class="aspect-[4/3] overflow-hidden relative" style="background-color: #E5E0D8;">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80"
+                 alt="Bộ bàn ăn 6 người" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+            <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50">
+              <i data-lucide="heart" class="w-3.5 h-3.5" style="color: #EF4444;"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <p class="font-inter text-[11px] font-medium mb-1" style="color: #64748B;">Phòng Bếp · Phòng Ăn</p>
+            <h3 class="font-poppins font-bold text-sm leading-snug mb-2" style="color: #1E293B;">Bộ Bàn Ăn 6 Người Gỗ Sồi</h3>
+            <div class="flex items-center gap-1 mb-2">
+              <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+              <span class="font-inter text-xs" style="color: #64748B;">4.7 (56)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-poppins font-bold text-base" style="color: #DF6B33;">9.750.000đ</span>
+              </div>
+              <button class="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:brightness-110 active:scale-95"
+                      style="background-color: #DF6B33;">
+                <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border transition-all duration-200 hover:shadow-md hover:-translate-y-1 cursor-pointer group"
+             data-rooms="office">
+          <div class="aspect-[4/3] overflow-hidden relative" style="background-color: #E8E4DD;">
+            <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=400&q=80"
+                 alt="Bàn làm việc hiện đại" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-poppins font-bold text-white"
+                  style="background-color: #7C3AED;">-20%</span>
+            <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50">
+              <i data-lucide="heart" class="w-3.5 h-3.5" style="color: #EF4444;"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <p class="font-inter text-[11px] font-medium mb-1" style="color: #64748B;">Phòng Làm Việc</p>
+            <h3 class="font-poppins font-bold text-sm leading-snug mb-2" style="color: #1E293B;">Bàn Làm Việc Minimalist</h3>
+            <div class="flex items-center gap-1 mb-2">
+              <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+              <span class="font-inter text-xs" style="color: #64748B;">4.6 (203)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-poppins font-bold text-base" style="color: #DF6B33;">4.200.000đ</span>
+                <span class="font-inter text-xs line-through ml-1" style="color: #94A3B8;">5.250.000đ</span>
+              </div>
+              <button class="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:brightness-110 active:scale-95"
+                      style="background-color: #DF6B33;">
+                <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border transition-all duration-200 hover:shadow-md hover:-translate-y-1 cursor-pointer group"
+             data-rooms="living bedroom">
+          <div class="aspect-[4/3] overflow-hidden relative" style="background-color: #E4E0D8;">
+            <img src="https://images.unsplash.com/photo-1532372320572-cda25653a26d?w=400&q=80"
+                 alt="Kệ trang trí" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+            <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50">
+              <i data-lucide="heart" class="w-3.5 h-3.5" style="color: #EF4444;"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <p class="font-inter text-[11px] font-medium mb-1" style="color: #64748B;">Phòng Khách · Phòng Ngủ</p>
+            <h3 class="font-poppins font-bold text-sm leading-snug mb-2" style="color: #1E293B;">Kệ Trang Trí Treo Tường</h3>
+            <div class="flex items-center gap-1 mb-2">
+              <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+              <span class="font-inter text-xs" style="color: #64748B;">4.8 (78)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-poppins font-bold text-base" style="color: #DF6B33;">2.850.000đ</span>
+              </div>
+              <button class="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:brightness-110 active:scale-95"
+                      style="background-color: #DF6B33;">
+                <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border transition-all duration-200 hover:shadow-md hover:-translate-y-1 cursor-pointer group"
+             data-rooms="bedroom">
+          <div class="aspect-[4/3] overflow-hidden relative" style="background-color: #EAE6DF;">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80"
+                 alt="Tủ quần áo 4 cánh" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+            <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50">
+              <i data-lucide="heart" class="w-3.5 h-3.5" style="color: #EF4444;"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <p class="font-inter text-[11px] font-medium mb-1" style="color: #64748B;">Phòng Ngủ</p>
+            <h3 class="font-poppins font-bold text-sm leading-snug mb-2" style="color: #1E293B;">Tủ Quần Áo 4 Cánh</h3>
+            <div class="flex items-center gap-1 mb-2">
+              <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+              <span class="font-inter text-xs" style="color: #64748B;">4.7 (65)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-poppins font-bold text-base" style="color: #DF6B33;">7.900.000đ</span>
+              </div>
+              <button class="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:brightness-110 active:scale-95"
+                      style="background-color: #DF6B33;">
+                <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border transition-all duration-200 hover:shadow-md hover:-translate-y-1 cursor-pointer group"
+             data-rooms="bathroom">
+          <div class="aspect-[4/3] overflow-hidden relative" style="background-color: #DDD8D0;">
+            <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&q=80"
+                 alt="Bàn trang điểm" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+            <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50">
+              <i data-lucide="heart" class="w-3.5 h-3.5" style="color: #EF4444;"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <p class="font-inter text-[11px] font-medium mb-1" style="color: #64748B;">Phòng Tắm</p>
+            <h3 class="font-poppins font-bold text-sm leading-snug mb-2" style="color: #1E293B;">Bàn Trang Điểm Gỗ Tự Nhiên</h3>
+            <div class="flex items-center gap-1 mb-2">
+              <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+              <span class="font-inter text-xs" style="color: #64748B;">4.9 (42)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-poppins font-bold text-base" style="color: #DF6B33;">5.400.000đ</span>
+              </div>
+              <button class="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:brightness-110 active:scale-95"
+                      style="background-color: #DF6B33;">
+                <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border transition-all duration-200 hover:shadow-md hover:-translate-y-1 cursor-pointer group"
+             data-rooms="living office">
+          <div class="aspect-[4/3] overflow-hidden relative" style="background-color: #E0DBD4;">
+            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=400&q=80"
+                 alt="Đèn trần hiện đại" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+            <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-50">
+              <i data-lucide="heart" class="w-3.5 h-3.5" style="color: #EF4444;"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <p class="font-inter text-[11px] font-medium mb-1" style="color: #64748B;">Phòng Khách · Phòng Làm Việc</p>
+            <h3 class="font-poppins font-bold text-sm leading-snug mb-2" style="color: #1E293B;">Đèn Trần LED Hiện Đại</h3>
+            <div class="flex items-center gap-1 mb-2">
+              <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+              <span class="font-inter text-xs" style="color: #64748B;">4.8 (156)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-poppins font-bold text-base" style="color: #DF6B33;">1.850.000đ</span>
+              </div>
+              <button class="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:brightness-110 active:scale-95"
+                      style="background-color: #DF6B33;">
+                <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end productsGrid -->
+
+    </div>
+  </section>
+
+  <!-- ── CATEGORIES BY TYPE ────────────────────────────── -->
+  <section id="products" class="py-12 md:py-16 bg-white border-t" style="border-color: #E5E1DB;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <div>
+          <p class="font-poppins text-sm font-semibold mb-1" style="color: #DF6B33;">DANH MỤC</p>
+          <h2 class="font-poppins text-2xl md:text-3xl font-extrabold" style="color: #1E293B;">Phân Loại Theo <span style="color: #DF6B33;">Nội Thất</span></h2>
+        </div>
+      </div>
+
+      <!-- Type categories grid -->
+      <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
+        <!-- Sofa -->
+        <a href="#" class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 group"
+           style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center transition-colors" style="background-color: #FFF5EE;">
+            <i data-lucide="sofa" class="w-7 h-7" style="color: #DF6B33;"></i>
+          </div>
+          <span class="font-poppins font-semibold text-xs text-center leading-snug" style="color: #1E293B;">Sofa & Ghế</span>
+          <span class="font-inter text-[10px]" style="color: #64748B;">42 sản phẩm</span>
+        </a>
+        <!-- Bàn -->
+        <a href="#" class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 group"
+           style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center transition-colors" style="background-color: #FFF5EE;">
+            <i data-lucide="square-table" class="w-7 h-7" style="color: #DF6B33;"></i>
+          </div>
+          <span class="font-poppins font-semibold text-xs text-center leading-snug" style="color: #1E293B;">Bàn</span>
+          <span class="font-inter text-[10px]" style="color: #64748B;">58 sản phẩm</span>
+        </a>
+        <!-- Giường -->
+        <a href="#" class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 group"
+           style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center transition-colors" style="background-color: #FFF5EE;">
+            <i data-lucide="bed-double" class="w-7 h-7" style="color: #DF6B33;"></i>
+          </div>
+          <span class="font-poppins font-semibold text-xs text-center leading-snug" style="color: #1E293B;">Giường</span>
+          <span class="font-inter text-[10px]" style="color: #64748B;">36 sản phẩm</span>
+        </a>
+        <!-- Tủ -->
+        <a href="#" class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 group"
+           style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center transition-colors" style="background-color: #FFF5EE;">
+            <i data-lucide="archive" class="w-7 h-7" style="color: #DF6B33;"></i>
+          </div>
+          <span class="font-poppins font-semibold text-xs text-center leading-snug" style="color: #1E293B;">Tủ</span>
+          <span class="font-inter text-[10px]" style="color: #64748B;">29 sản phẩm</span>
+        </a>
+        <!-- Kệ -->
+        <a href="#" class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 group"
+           style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center transition-colors" style="background-color: #FFF5EE;">
+            <i data-lucide="layout-grid" class="w-7 h-7" style="color: #DF6B33;"></i>
+          </div>
+          <span class="font-poppins font-semibold text-xs text-center leading-snug" style="color: #1E293B;">Kệ</span>
+          <span class="font-inter text-[10px]" style="color: #64748B;">47 sản phẩm</span>
+        </a>
+        <!-- Đèn -->
+        <a href="#" class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 group"
+           style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center transition-colors" style="background-color: #FFF5EE;">
+            <i data-lucide="lamp-desk" class="w-7 h-7" style="color: #DF6B33;"></i>
+          </div>
+          <span class="font-poppins font-semibold text-xs text-center leading-snug" style="color: #1E293B;">Đèn</span>
+          <span class="font-inter text-[10px]" style="color: #64748B;">63 sản phẩm</span>
+        </a>
+        <!-- Rèm -->
+        <a href="#" class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 group"
+           style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center transition-colors" style="background-color: #FFF5EE;">
+            <i data-lucide="blinds" class="w-7 h-7" style="color: #DF6B33;"></i>
+          </div>
+          <span class="font-poppins font-semibold text-xs text-center leading-snug" style="color: #1E293B;">Rèm & Nội Thất Cửa</span>
+          <span class="font-inter text-[10px]" style="color: #64748B;">34 sản phẩm</span>
+        </a>
+        <!-- Thảm -->
+        <a href="#" class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 group"
+           style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center transition-colors" style="background-color: #FFF5EE;">
+            <i data-lucide="grid-2x2" class="w-7 h-7" style="color: #DF6B33;"></i>
+          </div>
+          <span class="font-poppins font-semibold text-xs text-center leading-snug" style="color: #1E293B;">Thảm</span>
+          <span class="font-inter text-[10px]" style="color: #64748B;">28 sản phẩm</span>
+        </a>
+        <!-- Gương -->
+        <a href="#" class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 group"
+           style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center transition-colors" style="background-color: #FFF5EE;">
+            <i data-lucide="circle-dot" class="w-7 h-7" style="color: #DF6B33;"></i>
+          </div>
+          <span class="font-poppins font-semibold text-xs text-center leading-snug" style="color: #1E293B;">Gương</span>
+          <span class="font-inter text-[10px]" style="color: #64748B;">19 sản phẩm</span>
+        </a>
+        <!-- Tranh -->
+        <a href="#" class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 group"
+           style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center transition-colors" style="background-color: #FFF5EE;">
+            <i data-lucide="image" class="w-7 h-7" style="color: #DF6B33;"></i>
+          </div>
+          <span class="font-poppins font-semibold text-xs text-center leading-snug" style="color: #1E293B;">Tranh & Trang Trí</span>
+          <span class="font-inter text-[10px]" style="color: #64748B;">51 sản phẩm</span>
+        </a>
+        <!-- Ghế -->
+        <a href="#" class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 group"
+           style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center transition-colors" style="background-color: #FFF5EE;">
+            <i data-lucide="armchair" class="w-7 h-7" style="color: #DF6B33;"></i>
+          </div>
+          <span class="font-poppins font-semibold text-xs text-center leading-snug" style="color: #1E293B;">Ghế Đơn</span>
+          <span class="font-inter text-[10px]" style="color: #64748B;">37 sản phẩm</span>
+        </a>
+        <!-- Vách -->
+        <a href="#" class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 group"
+           style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center transition-colors" style="background-color: #FFF5EE;">
+            <i data-lucide="panel-top" class="w-7 h-7" style="color: #DF6B33;"></i>
+          </div>
+          <span class="font-poppins font-semibold text-xs text-center leading-snug" style="color: #1E293B;">Vách Ngăn</span>
+          <span class="font-inter text-[10px]" style="color: #64748B;">15 sản phẩm</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── BANNER PROMO ──────────────────────────────────── -->
+  <section class="py-12 md:py-16" style="background-color: #F8F6F3;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Banner 1 -->
+        <div class="relative rounded-3xl overflow-hidden group cursor-pointer" style="background-color: #2C2C2C;">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80"
+               alt="Khuyến mãi phòng khách" class="w-full h-56 md:h-64 object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"/>
+          <div class="absolute inset-0 flex flex-col justify-center px-8">
+            <p class="font-poppins text-sm font-semibold mb-2" style="color: #DF6B33;">GIẢM ĐẾN 30%</p>
+            <h3 class="font-poppins text-2xl md:text-3xl font-extrabold text-white mb-3">Bộ Sofa Mùa Hè<br/>Sang Trọng</h3>
+            <a href="#" class="inline-flex items-center gap-2 text-white font-poppins font-semibold text-sm hover:gap-3 transition-all">
+              Mua ngay
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Banner 2 -->
+        <div class="relative rounded-3xl overflow-hidden group cursor-pointer" style="background-color: #1E3A2F;">
+          <img src="https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?w=800&q=80"
+               alt="Phòng ngủ mới" class="w-full h-56 md:h-64 object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"/>
+          <div class="absolute inset-0 flex flex-col justify-center px-8">
+            <p class="font-poppins text-sm font-semibold mb-2" style="color: #86EFAC;">BỘ SƯU TẬP MỚI</p>
+            <h3 class="font-poppins text-2xl md:text-3xl font-extrabold text-white mb-3">Phòng Ngủ<br/>Thiên Nhiên</h3>
+            <a href="#" class="inline-flex items-center gap-2 text-white font-poppins font-semibold text-sm hover:gap-3 transition-all">
+              Khám phá ngay
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── REVIEWS ───────────────────────────────────────── -->
+  <section class="py-12 md:py-16 bg-white border-t" style="border-color: #E5E1DB;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <p class="font-poppins text-sm font-semibold mb-1" style="color: #DF6B33;">ĐÁNH GIÁ</p>
+        <h2 class="font-poppins text-2xl md:text-3xl font-extrabold" style="color: #1E293B;">Khách Hàng Nói Gì?</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Review 1 -->
+        <div class="p-6 rounded-2xl border" style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="flex items-center gap-1 mb-3">
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+          </div>
+          <p class="font-inter text-sm leading-relaxed mb-4" style="color: #475569;">
+            "Sản phẩm vượt xa kỳ vọng. Chất lượng gỗ rất tốt, giao hàng nhanh, đóng gói cẩn thận. Đội ngũ tư vấn nhiệt tình. Sẽ quay lại mua thêm!"
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-poppins font-bold text-sm text-white" style="background-color: #DF6B33;">T</div>
+            <div>
+              <p class="font-poppins font-semibold text-sm" style="color: #1E293B;">Trần Minh Anh</p>
+              <p class="font-inter text-xs" style="color: #64748B;">TP. Hồ Chí Minh</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="p-6 rounded-2xl border" style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="flex items-center gap-1 mb-3">
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+          </div>
+          <p class="font-inter text-sm leading-relaxed mb-4" style="color: #475569;">
+            "Đã mua bộ bàn ăn cho gia đình. Thiết kế sang trọng, phù hợp với không gian hiện đại. Giá cả hợp lý hơn nhiều so với các showroom khác."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-poppins font-bold text-sm text-white" style="background-color: #7C3AED;">L</div>
+            <div>
+              <p class="font-poppins font-semibold text-sm" style="color: #1E293B;">Lê Thu Hà</p>
+              <p class="font-inter text-xs" style="color: #64748B;">Hà Nội</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="p-6 rounded-2xl border" style="border-color: #E5E1DB; background: #FAFAF8;">
+          <div class="flex items-center gap-1 mb-3">
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-slate-300"></i>
+          </div>
+          <p class="font-inter text-sm leading-relaxed mb-4" style="color: #475569;">
+            "Thiết kế phòng làm việc tại nhà với bàn và kệ từ cửa hàng. Kết quả rất ưng ý. Nhân viên hỗ trợ lắp đặt tận nơi, chuyên nghiệp."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-poppins font-bold text-sm text-white" style="background-color: #059669;">N</div>
+            <div>
+              <p class="font-poppins font-semibold text-sm" style="color: #1E293B;">Nguyễn Hoàng Nam</p>
+              <p class="font-inter text-xs" style="color: #64748B;">Đà Nẵng</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NEWSLETTER ─────────────────────────────────────── -->
+  <section class="py-12 md:py-16 border-t" style="background-color: #DF6B33; border-color: #C25A25;">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+      <i data-lucide="mail" class="w-10 h-10 text-white/80 mx-auto mb-4"></i>
+      <h2 class="font-poppins text-2xl md:text-3xl font-extrabold text-white mb-3">Nhận Ưu Đãi Đặc Biệt</h2>
+      <p class="font-inter text-sm mb-8" style="color: rgba(255,255,255,0.8);">Đăng ký ngay để nhận voucher giảm 10% cho đơn hàng đầu tiên và cập nhật sản phẩm mới nhất.</p>
+      <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" novalidate>
+        <input
+          id="newsletterEmail"
+          type="email"
+          placeholder="Nhập email của bạn"
+          class="flex-1 px-4 py-3.5 rounded-xl text-sm font-inter text-slate-700 placeholder-slate-400 focus:outline-none"
+          style="background: #FFFFFF;"
+        />
+        <button type="submit" class="px-6 py-3.5 rounded-xl font-poppins font-bold text-sm text-white transition-all hover:brightness-110 active:scale-[0.98]"
+                style="background-color: #1E293B;">
+          Đăng Ký
+        </button>
+      </form>
+      <p id="newsletterSuccess" class="mt-3 font-inter text-sm hidden" style="color: #FFFFFF;"></p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────────────────── -->
+  <footer class="bg-white border-t" style="border-color: #E5E1DB;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+
+        <!-- Brand -->
+        <div class="col-span-2 md:col-span-1">
+          <a href="home.html" class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background-color: #DF6B33;">
+              <i data-lucide="sofa" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="font-poppins font-bold text-lg" style="color: #1E293B;">Nội Thất<span style="color: #DF6B33;">CAO</span></span>
+          </a>
+          <p class="font-inter text-sm leading-relaxed mb-4" style="color: #64748B;">
+            Chuyên cung cấp nội thất cao cấp, mang đến không gian sống hoàn hảo cho gia đình Việt.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center transition-colors" style="background-color: #F1F1F1;">
+              <svg class="w-4 h-4" fill="#1877F2" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center transition-colors" style="background-color: #F1F1F1;">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center transition-colors" style="background-color: #F1F1F1;">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cửa hàng -->
+        <div>
+          <h4 class="font-poppins font-bold text-sm mb-4" style="color: #1E293B;">Cửa Hàng</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#" class="font-inter text-sm transition-colors hover:text-orange-500" style="color: #64748B;">Sofa & Ghế</a></li>
+            <li><a href="#" class="font-inter text-sm transition-colors hover:text-orange-500" style="color: #64748B;">Bàn</a></li>
+            <li><a href="#" class="font-inter text-sm transition-colors hover:text-orange-500" style="color: #64748B;">Giường</a></li>
+            <li><a href="#" class="font-inter text-sm transition-colors hover:text-orange-500" style="color: #64748B;">Tủ</a></li>
+            <li><a href="#" class="font-inter text-sm transition-colors hover:text-orange-500" style="color: #64748B;">Đèn</a></li>
+          </ul>
+        </div>
+
+        <!-- Theo phòng -->
+        <div>
+          <h4 class="font-poppins font-bold text-sm mb-4" style="color: #1E293B;">Theo Phòng</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#" class="font-inter text-sm transition-colors hover:text-orange-500" style="color: #64748B;">Phòng Khách</a></li>
+            <li><a href="#" class="font-inter text-sm transition-colors hover:text-orange-500" style="color: #64748B;">Phòng Ngủ</a></li>
+            <li><a href="#" class="font-inter text-sm transition-colors hover:text-orange-500" style="color: #64748B;">Phòng Bếp</a></li>
+            <li><a href="#" class="font-inter text-sm transition-colors hover:text-orange-500" style="color: #64748B;">Phòng Làm Việc</a></li>
+            <li><a href="#" class="font-inter text-sm transition-colors hover:text-orange-500" style="color: #64748B;">Phòng Ăn</a></li>
+          </ul>
+        </div>
+
+        <!-- Liên hệ -->
+        <div>
+          <h4 class="font-poppins font-bold text-sm mb-4" style="color: #1E293B;">Liên Hệ</h4>
+          <ul class="space-y-2.5">
+            <li class="flex items-center gap-2 font-inter text-sm" style="color: #64748B;">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0" style="color: #DF6B33;"></i>
+              123 Nguyễn Trãi, Q.1, TP.HCM
+            </li>
+            <li class="flex items-center gap-2 font-inter text-sm" style="color: #64748B;">
+              <i data-lucide="phone" class="w-3.5 h-3.5 shrink-0" style="color: #DF6B33;"></i>
+              0901 234 567
+            </li>
+            <li class="flex items-center gap-2 font-inter text-sm" style="color: #64748B;">
+              <i data-lucide="mail" class="w-3.5 h-3.5 shrink-0" style="color: #DF6B33;"></i>
+              contact@noithatcao.vn
+            </li>
+            <li class="flex items-center gap-2 font-inter text-sm" style="color: #64748B;">
+              <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0" style="color: #DF6B33;"></i>
+              T2–T7: 8h–20h
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t pt-6 flex flex-col sm:flex-row items-center justify-between gap-4" style="border-color: #E5E1DB;">
+        <p class="font-inter text-xs" style="color: #64748B;">© 2026 Nội Thất Cao Cấp. Mọi quyền được bảo lưu.</p>
+        <div class="flex items-center gap-4">
+          <a href="#" class="font-inter text-xs hover:underline transition-all" style="color: #64748B;">Chính sách bảo mật</a>
+          <a href="#" class="font-inter text-xs hover:underline transition-all" style="color: #64748B;">Điều khoản sử dụng</a>
+          <a href="#" class="font-inter text-xs hover:underline transition-all" style="color: #64748B;">Chính sách đổi trả</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Init Lucide icons
+    lucide.createIcons();
+
+    // ── Mobile menu toggle ─────────────────────────────────
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    });
+
+    // ── Room tabs filter ────────────────────────────────────
+    const roomTabs = document.querySelectorAll('.room-tab');
+    const productCards = document.querySelectorAll('.product-card');
+
+    roomTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const room = tab.dataset.room;
+
+        // Update active tab style
+        roomTabs.forEach(t => {
+          t.classList.remove('active');
+          t.style.backgroundColor = '#FFFFFF';
+          t.style.color = '#475569';
+          t.style.borderColor = '#E5E1DB';
+        });
+        tab.classList.add('active');
+        tab.style.backgroundColor = '#DF6B33';
+        tab.style.color = '#FFFFFF';
+
+        // Filter cards
+        productCards.forEach(card => {
+          if (room === 'all') {
+            card.classList.remove('hidden');
+          } else {
+            const rooms = card.dataset.rooms.split(' ');
+            if (rooms.includes(room)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          }
+        });
+      });
+    });
+
+    // ── Newsletter form ────────────────────────────────────
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value.trim();
+      const success = document.getElementById('newsletterSuccess');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!email) {
+        success.textContent = 'Vui lòng nhập địa chỉ email.';
+        success.classList.remove('hidden');
+        return;
+      }
+      if (!emailRegex.test(email)) {
+        success.textContent = 'Địa chỉ email không hợp lệ.';
+        success.classList.remove('hidden');
+        return;
+      }
+
+      success.textContent = 'Đăng ký thành công! Cảm ơn bạn đã quan tâm.';
+      success.classList.remove('hidden');
+      document.getElementById('newsletterEmail').value = '';
+    });
+  </script>
+</body>
+</html>
